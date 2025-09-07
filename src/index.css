@@ -1,0 +1,132 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Government Design System Base Styles */
+@layer base {
+  html {
+    font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  }
+  
+  body {
+    @apply bg-gray-50 text-gray-900 antialiased;
+  }
+  
+  /* Government Typography Scale */
+  .govt-heading-xl { @apply text-3xl font-bold text-govt-deep-blue-600 tracking-tight; }
+  .govt-heading-lg { @apply text-2xl font-bold text-govt-deep-blue-600 tracking-tight; }
+  .govt-heading-md { @apply text-xl font-semibold text-govt-deep-blue-600; }
+  .govt-heading-sm { @apply text-lg font-semibold text-govt-deep-blue-600; }
+  
+  .govt-body-lg { @apply text-base text-gray-700 leading-relaxed; }
+  .govt-body-md { @apply text-sm text-gray-700 leading-relaxed; }
+  .govt-body-sm { @apply text-xs text-gray-600 leading-relaxed; }
+  
+  .govt-caption { @apply text-xs text-gray-500 uppercase tracking-wide font-medium; }
+}
+
+@layer components {
+  /* Government UI Components */
+  .govt-card {
+    @apply bg-white rounded-lg border border-gray-200 shadow-govt-card hover:shadow-govt-elevated transition-all duration-200;
+  }
+  
+  .govt-button-primary {
+    @apply bg-govt-deep-blue-600 hover:bg-govt-deep-blue-700 text-white font-semibold py-2 px-4 rounded-md shadow-sm transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-govt-deep-blue-500 focus:ring-offset-2;
+  }
+  
+  .govt-button-secondary {
+    @apply bg-govt-saffron-500 hover:bg-govt-saffron-600 text-white font-semibold py-2 px-4 rounded-md shadow-sm transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-govt-saffron-400 focus:ring-offset-2;
+  }
+  
+  .govt-button-success {
+    @apply bg-govt-safety-green-500 hover:bg-govt-safety-green-600 text-white font-semibold py-2 px-4 rounded-md shadow-sm transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-govt-safety-green-400 focus:ring-offset-2;
+  }
+  
+  .govt-button-emergency {
+    @apply bg-alert-emergency hover:bg-red-700 text-white font-bold py-3 px-6 rounded-lg shadow-lg transform hover:scale-105 transition-all duration-200 focus:outline-none focus:shadow-emergency animate-pulse-emergency;
+  }
+  
+  .govt-input {
+    @apply border border-gray-300 rounded-md px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-govt-deep-blue-500 focus:border-govt-deep-blue-500 transition-colors duration-200;
+  }
+  
+  .govt-badge-safe {
+    @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-govt-safety-green-100 text-govt-safety-green-800;
+  }
+  
+  .govt-badge-warning {
+    @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-govt-saffron-100 text-govt-saffron-800;
+  }
+  
+  .govt-badge-emergency {
+    @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-red-100 text-red-800 animate-bounce-alert;
+  }
+  
+  .govt-sidebar {
+    @apply bg-white border-r border-gray-200 shadow-govt-card;
+  }
+  
+  .govt-nav-item {
+    @apply flex items-center px-4 py-3 text-sm font-medium text-gray-700 hover:bg-govt-deep-blue-50 hover:text-govt-deep-blue-600 transition-colors duration-200;
+  }
+  
+  .govt-nav-item-active {
+    @apply flex items-center px-4 py-3 text-sm font-medium bg-govt-deep-blue-100 text-govt-deep-blue-700 border-r-2 border-govt-deep-blue-600;
+  }
+  
+  .govt-status-indicator {
+    @apply flex items-center space-x-2;
+  }
+  
+  .govt-status-dot-active {
+    @apply w-2 h-2 bg-govt-safety-green-500 rounded-full animate-pulse;
+  }
+  
+  .govt-status-dot-warning {
+    @apply w-2 h-2 bg-govt-saffron-500 rounded-full animate-pulse;
+  }
+  
+  .govt-status-dot-emergency {
+    @apply w-2 h-2 bg-alert-emergency rounded-full animate-pulse-emergency;
+  }
+  
+  /* Map and Dashboard Specific */
+  .govt-map-overlay {
+    @apply absolute bg-white/95 backdrop-blur-sm rounded-lg shadow-govt-elevated border border-gray-200/50;
+  }
+  
+  .govt-metric-card {
+    @apply govt-card p-6 text-center hover:bg-gray-50 transition-colors duration-200;
+  }
+  
+  .govt-alert-banner {
+    @apply bg-gradient-to-r from-alert-emergency to-red-600 text-white p-4 rounded-lg shadow-lg;
+  }
+  
+  .govt-success-banner {
+    @apply bg-gradient-to-r from-govt-safety-green-500 to-green-600 text-white p-4 rounded-lg shadow-lg;
+  }
+  
+  .govt-warning-banner {
+    @apply bg-gradient-to-r from-govt-saffron-500 to-orange-600 text-white p-4 rounded-lg shadow-lg;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+  
+  .govt-gradient-primary {
+    background: linear-gradient(135deg, #1e40af 0%, #1e3a8a 100%);
+  }
+  
+  .govt-gradient-secondary {
+    background: linear-gradient(135deg, #ff8c00 0%, #ea580c 100%);
+  }
+  
+  .govt-gradient-success {
+    background: linear-gradient(135deg, #22c55e 0%, #16a34a 100%);
+  }
+}
